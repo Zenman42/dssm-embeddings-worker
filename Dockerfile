@@ -6,8 +6,9 @@ ENV BATCH_SIZES="32"
 ENV BACKEND="torch"
 ENV DTYPES="fp16"
 
-# Download model weights at build time using huggingface_hub
-RUN python3 -c "\
+# Download model weights at build time
+RUN pip install --no-cache-dir huggingface_hub && \
+    python3 -c "\
 from huggingface_hub import snapshot_download; \
 snapshot_download('deepvk/USER-bge-m3'); \
 print('Model downloaded successfully')"
